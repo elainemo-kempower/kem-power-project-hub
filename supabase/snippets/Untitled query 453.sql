@@ -1,0 +1,1 @@
+update public.profiles set role = 'director_admin' where email = 'elaine.mo@kem-power.com';

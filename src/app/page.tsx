@@ -1,4 +1,5 @@
-import Image from "next/image";
+//Starter page
+/*import Image from "next/image";
 
 export default function Home() {
   return (
@@ -65,5 +66,46 @@ export default function Home() {
         </div>
       </main>
     </div>
+  );
+} */
+
+//break down with claude later
+
+import { Suspense } from 'react';
+import { io } from 'next/cache';
+import { redirect } from 'next/navigation';
+import { createClient } from '@/lib/supabase/server';
+import { signOut } from './login/actions';
+
+async function UserPanel() {
+  await io();
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    redirect('/login');
+  }
+
+  return (
+    <>
+      <p className="mb-4">Signed in as {user.email}</p>
+      <form action={signOut}>
+        <button type="submit" className="rounded bg-red-600 px-4 py-2 text-white">
+          Sign Out
+        </button>
+      </form>
+    </>
+  );
+}
+
+export default function HomePage() {
+  return (
+    <main className="p-8">
+      <Suspense fallback={<p>Loading...</p>}>
+        <UserPanel />
+      </Suspense>
+    </main>
   );
 }
