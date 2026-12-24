@@ -1,3 +1,5 @@
+//Break this down with claude and ask
+
 import { type NextRequest } from 'next/server';
 import { updateSession } from '@/lib/supabase/proxy';
 
