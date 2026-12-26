@@ -1,5 +1,7 @@
-//Ask and break down with claude
 import { Suspense } from 'react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import { signIn } from './actions';
 
 async function ErrorMessage({
@@ -10,7 +12,7 @@ async function ErrorMessage({
   const { error } = await searchParams;
   if (!error) return null;
   return (
-    <p className="text-sm text-red-600">
+    <p className="text-sm text-destructive">
       Invalid email or password. Please try again.
     </p>
   );
@@ -31,30 +33,16 @@ export default function LoginPage({
         </Suspense>
 
         <div className="flex flex-col gap-1">
-          <label htmlFor="email">Email</label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            required
-            className="rounded border p-2"
-          />
+          <Label htmlFor="email">Email</Label>
+          <Input id="email" name="email" type="email" required />
         </div>
 
         <div className="flex flex-col gap-1">
-          <label htmlFor="password">Password</label>
-          <input
-            id="password"
-            name="password"
-            type="password"
-            required
-            className="rounded border p-2"
-          />
+          <Label htmlFor="password">Password</Label>
+          <Input id="password" name="password" type="password" required />
         </div>
 
-        <button type="submit" className="rounded bg-black p-2 text-white">
-          Sign In
-        </button>
+        <Button type="submit">Sign In</Button>
       </form>
     </main>
   );
