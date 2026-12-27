@@ -64,7 +64,7 @@ The repo and Vercel project are named `kem-power-project-hub`. The hosted Supaba
    update public.profiles set role = 'director_admin' where email = 'you@example.com';
    ```
 
-   After this, new users are added through the admin invite screen (built in Sprint 2).
+   Until the admin invite screen is implemented in Sprint 2, add additional local users through Studio in the same way. New users default to the `technician` role; use the SQL Editor to assign another role when needed.
 
 7. Run the app in a **second terminal**:
 
