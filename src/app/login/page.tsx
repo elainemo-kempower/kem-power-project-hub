@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import { Button } from '@/components/ui/button';
+import { SubmitButton } from '@/components/submit-button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { signIn } from './actions';
@@ -42,7 +42,9 @@ export default function LoginPage({
           <Input id="password" name="password" type="password" required />
         </div>
 
-        <Button type="submit">Sign In</Button>
+        <SubmitButton pendingText="Signing in..." className="w-full">
+          Sign In
+        </SubmitButton>
       </form>
     </main>
   );

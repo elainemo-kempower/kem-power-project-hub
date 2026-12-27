@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Button } from '@/components/ui/button';
+import { SubmitButton } from '@/components/submit-button';
 import { signOut } from '@/app/login/actions';
 import { getCurrentProfile } from '@/lib/auth';
 import { navItemsFor, roleLabels } from '@/lib/nav';
@@ -20,9 +20,9 @@ export async function AppShell({ children }: { children: ReactNode }) {
         )}
       </div>
       <form action={signOut}>
-        <Button type="submit" variant="secondary" size="sm" className="w-full">
+        <SubmitButton variant="secondary" size="sm" className="w-full" pendingText="Signing out...">
           Sign Out
-        </Button>
+        </SubmitButton>
       </form>
     </div>
   );
