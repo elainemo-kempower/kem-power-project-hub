@@ -36,12 +36,12 @@ export default function LoginPage({
 
           <div className="flex flex-col gap-1">
             <Label htmlFor="email">Email</Label>
-            <Input id="email" name="email" type="email" required />
+            <Input id="email" name="email" type="email" autoComplete="username" required />
           </div>
 
           <div className="flex flex-col gap-1">
             <Label htmlFor="password">Password</Label>
-            <Input id="password" name="password" type="password" required />
+            <Input id="password" name="password" type="password" autoComplete="current-password" required />
           </div>
 
           <SubmitButton pendingText="Signing in..." className="w-full">
