@@ -20,7 +20,7 @@ export async function AppShell({ children }: { children: ReactNode }) {
         )}
       </div>
       <form action={signOut}>
-        <SubmitButton variant="secondary" size="sm" className="w-full" pendingText="Signing out...">
+        <SubmitButton size="sm" className="w-full" pendingText="Signing out...">
           Sign Out
         </SubmitButton>
       </form>

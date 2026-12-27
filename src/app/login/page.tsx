@@ -25,27 +25,29 @@ export default function LoginPage({
 }) {
   return (
     <main className="flex min-h-screen items-center justify-center p-4">
-      <form action={signIn} className="flex w-full max-w-sm flex-col gap-4">
-        <h1 className="text-2xl font-bold">Sign In</h1>
+      <div className="w-full max-w-sm rounded-lg bg-[oklch(0.25_0.05_154)] p-6 text-white">
+        <form action={signIn} className="flex w-full max-w-sm flex-col gap-4">
+          <h1 className="text-2xl font-bold">Sign In</h1>
 
-        <Suspense fallback={null}>
-          <ErrorMessage searchParams={searchParams} />
-        </Suspense>
+          <Suspense fallback={null}>
+            <ErrorMessage searchParams={searchParams} />
+          </Suspense>
 
-        <div className="flex flex-col gap-1">
-          <Label htmlFor="email">Email</Label>
-          <Input id="email" name="email" type="email" required />
-        </div>
+          <div className="flex flex-col gap-1">
+            <Label htmlFor="email">Email</Label>
+            <Input id="email" name="email" type="email" required />
+          </div>
 
-        <div className="flex flex-col gap-1">
-          <Label htmlFor="password">Password</Label>
-          <Input id="password" name="password" type="password" required />
-        </div>
+          <div className="flex flex-col gap-1">
+            <Label htmlFor="password">Password</Label>
+            <Input id="password" name="password" type="password" required />
+          </div>
 
-        <SubmitButton pendingText="Signing in..." className="w-full">
-          Sign In
-        </SubmitButton>
-      </form>
+          <SubmitButton pendingText="Signing in..." className="w-full">
+            Sign In
+          </SubmitButton>
+        </form>
+      </div>
     </main>
   );
 }
