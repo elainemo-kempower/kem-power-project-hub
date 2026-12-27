@@ -24,11 +24,13 @@ export const getCurrentProfile = cache(async () => {
 
   if (!user) redirect('/login');
 
-  const { data } = await supabase
-    .from('profiles')
-    .select('full_name, email, role')
-    .eq('id', user.id)
-    .maybeSingle();
+  const { data, error } = await supabase
+  .from('profiles')
+  .select('full_name, email, role')
+  .eq('id', user.id)
+  .maybeSingle();
 
-  return { user, profile: data as Profile | null };
+if (error) console.error('Profile load failed:', error.message);
+
+return { user, profile: data as Profile | null };
 });
