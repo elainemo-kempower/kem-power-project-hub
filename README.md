@@ -94,8 +94,8 @@ Names only. Never commit values.
 | Name | Where it is used | Notes |
 |---|---|---|
 | `NEXT_PUBLIC_SUPABASE_URL` | Browser and server | Project URL. Local: from `supabase status`. |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Browser and server | Public (anon or publishable) key. |
-| `SUPABASE_SERVICE_ROLE_KEY` | Server only | Bypasses security rules. Never prefix with `NEXT_PUBLIC_`. Used for admin actions. |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Browser and server | Public (anon or publishable) key. |
+| `SUPABASE_SECRET_KEY` | Server only | Bypasses security rules. Never prefix with `NEXT_PUBLIC_`. Used for admin actions. |
 
 Local values go in `.env.local` (ignored by Git). Hosted values are set in Vercel under Settings, Environment Variables, for Production and Preview. Redeploy after changing them.
 
