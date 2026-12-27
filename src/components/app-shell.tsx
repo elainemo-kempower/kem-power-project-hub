@@ -12,15 +12,15 @@ export async function AppShell({ children }: { children: ReactNode }) {
   const name = profile?.full_name ?? user.email ?? 'Signed in';
 
   const account = (
-    <div className="flex flex-col gap-2 border-t pt-4">
+    <div className="flex flex-col gap-2 border-t border-sidebar-border pt-4">
       <div className="text-sm">
         <p className="font-medium">{name}</p>
         {profile && (
-          <p className="text-muted-foreground">{roleLabels[profile.role]}</p>
+          <p className="text-sidebar-foreground/70">{roleLabels[profile.role]}</p>
         )}
       </div>
       <form action={signOut}>
-        <Button type="submit" variant="outline" size="sm" className="w-full">
+        <Button type="submit" variant="secondary" size="sm" className="w-full">
           Sign Out
         </Button>
       </form>
@@ -29,7 +29,7 @@ export async function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-screen md:grid md:grid-cols-[240px_1fr]">
-      <aside className="hidden border-r bg-sidebar p-4 md:flex md:flex-col md:gap-6">
+      <aside className="hidden border-r bg-sidebar p-4 text-sidebar-foreground md:flex md:flex-col md:gap-6">
         <div className="text-lg font-semibold">KEM Power</div>
         <NavLinks items={items} />
         <div className="mt-auto">{account}</div>

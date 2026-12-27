@@ -26,7 +26,7 @@ export function MobileNav({
         Menu
       </Button>
       <Sheet open={open} onOpenChange={setOpen}>
-        <SheetContent side="left" className="w-64">
+        <SheetContent side="left" className="w-64 bg-sidebar text-sidebar-foreground">
           <SheetHeader>
             <SheetTitle>KEM Power</SheetTitle>
           </SheetHeader>
