@@ -1,3 +1,5 @@
+/*Ask claude for breakdown*/
+
 create type public.user_role as enum (
   'technician', 'project_manager', 'finance_manager', 'director_admin'
 );
