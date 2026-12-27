@@ -23,9 +23,10 @@ export default function LoginPage({
 }: {
   searchParams: Promise<{ error?: string }>;
 }) {
+  //leave bg-to in the wrapper around the form match sidebar
   return (
     <main className="flex min-h-screen items-center justify-center p-4">
-      <div className="w-full max-w-sm rounded-lg bg-[oklch(0.25_0.05_154)] p-6 text-white"> //leave bg-to match sidebar
+      <div className="w-full max-w-sm rounded-lg bg-[oklch(0.25_0.05_154)] p-6 text-white">
         <form action={signIn} className="flex w-full max-w-sm flex-col gap-4">
           <h1 className="text-2xl font-bold">Sign In</h1>
 
