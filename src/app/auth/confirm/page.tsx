@@ -31,7 +31,7 @@ async function AcceptForm({ searchParams }: { searchParams: Params }) {
 
 export default function Page({ searchParams }: { searchParams: Params }) {
   return (
-    <AuthCard title="You're invited">
+    <AuthCard title="You're invited to KEM Power Project Hub!">
       <Suspense fallback={<p>Loading...</p>}>
         <AcceptForm searchParams={searchParams} />
       </Suspense>
