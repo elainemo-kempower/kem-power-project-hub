@@ -272,7 +272,7 @@
       "otp_expiry": 3600,
       "template": {
         "invite": {
-          "subject": "You are invited to KEM Power Project Hub",
+          "subject": "You are invited to KEM Power Project Hub!",
           "content_path": "./supabase/templates/invite.html"
         }
       }
