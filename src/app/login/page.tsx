@@ -3,6 +3,7 @@ import { SubmitButton } from '@/components/submit-button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { signIn } from './actions';
+import { AuthCard } from '@/components/auth-card';
 
 async function ErrorMessage({
   searchParams,
@@ -11,11 +12,13 @@ async function ErrorMessage({
 }) {
   const { error } = await searchParams;
   if (!error) return null;
-  return (
-    <p className="text-sm text-destructive">
-      Invalid email or password. Please try again.
-    </p>
-  );
+      return (
+      <p className="rounded bg-card p-2 text-sm text-destructive">
+        {error === 'invite'
+          ? 'That invite link is invalid or expired.'
+          : 'Invalid email or password. Please try again.'}
+      </p>
+    );
 }
 
 export default function LoginPage({
@@ -23,12 +26,9 @@ export default function LoginPage({
 }: {
   searchParams: Promise<{ error?: string }>;
 }) {
-  //leave bg-to in the wrapper around the form match sidebar
   return (
-    <main className="flex min-h-screen items-center justify-center p-4">
-      <div className="w-full max-w-sm rounded-lg bg-[oklch(0.25_0.05_154)] p-6 text-white">
-        <form action={signIn} className="flex w-full max-w-sm flex-col gap-4">
-          <h1 className="text-2xl font-bold">Sign In</h1>
+    <AuthCard title="Sign In">
+        <form action={signIn} className="flex flex-col gap-4">
 
           <Suspense fallback={null}>
             <ErrorMessage searchParams={searchParams} />
@@ -48,7 +48,6 @@ export default function LoginPage({
             Sign In
           </SubmitButton>
         </form>
-      </div>
-    </main>
+    </AuthCard>
   );
 }
