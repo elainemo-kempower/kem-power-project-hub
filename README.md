@@ -183,4 +183,4 @@ docs/                 Architecture, data model, access matrix, sprint plan
 
 ## More documentation
 
-See the `/docs` folder for the system architecture, data model, role access matrix, and sprint plan.
+See the `/docs` folder for the system architecture, data model, role access matrix, and sprint plan. Contact for assistance if needed.
