@@ -19,8 +19,8 @@ export function passwordChecks(password: string) {
       ok: /[0-9]/.test(password),
     },
     {
-      label: 'One special character: ! # @ $ % * + = ~ ? ^',
-      ok: /[!#@$%*+=~?^]/.test(password),
+      label: 'One special character: ! # @ $ % * + = ~ ? ^ &',
+      ok: /[!#@$%*+=~?^&]/.test(password),
     },
     {
       label: 'No obvious words (password, kem, qwerty, 12345)',
