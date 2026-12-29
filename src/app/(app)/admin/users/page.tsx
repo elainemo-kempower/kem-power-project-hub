@@ -28,28 +28,6 @@ async function Users({ searchParams }: { searchParams: Params }) {
     <div className="flex flex-col gap-8 p-4">
       <h1 className="text-2xl font-bold">Users</h1>
       {error && <p className="text-destructive">{messages[error]}</p>}
-
-      <div className="overflow-x-auto">
-        <table className="w-full text-left text-sm">
-          <thead>
-            <tr><th>Name</th><th>Email</th><th>Role</th><th>Departments</th></tr>
-          </thead>
-          <tbody>
-            {users?.map((u) => (
-              <tr key={u.id} className="border-t">
-                <td className="py-2 pr-4">{u.full_name}</td>
-                <td className="pr-4">{u.email}</td>
-                <td className="pr-4">{u.role}</td>
-                <td>
-                  {u.user_departments.flatMap((l) => l.departments ?? [])
-                    .map((d) => d.name).join(', ')}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
       <form action={inviteUser} className="flex max-w-sm flex-col gap-3">
         <h2 className="text-xl font-semibold">Invite user</h2>
         <Label htmlFor="full_name">Full name</Label>
@@ -74,6 +52,27 @@ async function Users({ searchParams }: { searchParams: Params }) {
         </fieldset>
         <SubmitButton pendingText="Inviting...">Send invite</SubmitButton>
       </form>
+
+      <div className="overflow-x-auto">
+        <table className="w-full text-left text-sm">
+          <thead>
+            <tr><th>Name</th><th>Email</th><th>Role</th><th>Departments</th></tr>
+          </thead>
+          <tbody>
+            {users?.map((u) => (
+              <tr key={u.id} className="border-t">
+                <td className="py-2 pr-4">{u.full_name}</td>
+                <td className="pr-4">{u.email}</td>
+                <td className="pr-4">{u.role}</td>
+                <td>
+                  {u.user_departments.flatMap((l) => l.departments ?? [])
+                    .map((d) => d.name).join(', ')}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
