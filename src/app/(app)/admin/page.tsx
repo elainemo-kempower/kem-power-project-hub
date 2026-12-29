@@ -15,7 +15,7 @@ const messages: Record<string, string> = {
   department: 'Could not add that department. It may already exist.',
 };
 
-async function Users({ searchParams }: { searchParams: Params }) {
+async function Admin({ searchParams }: { searchParams: Params }) {
   await io();
   const { supabase } = await requireAdmin();
   const { error } = await searchParams;
@@ -27,7 +27,7 @@ async function Users({ searchParams }: { searchParams: Params }) {
 
   return (
     <div className="flex flex-col gap-8 p-4">
-      <h1 className="text-2xl font-bold">Users</h1>
+      <h1 className="text-2xl font-bold">Admin</h1>
       {error && <p className="text-destructive">{messages[error]}</p>}
 
       <div className="overflow-x-auto">
@@ -52,7 +52,7 @@ async function Users({ searchParams }: { searchParams: Params }) {
       </div>
 
       <form action={inviteUser} className="flex max-w-sm flex-col gap-3">
-        <h2 className="text-lg font-semibold">Invite user</h2>
+        <h2 className="text-lg font-semibold">Users</h2>
         <Label htmlFor="full_name">Full name</Label>
         <Input id="full_name" name="full_name" required />
         <Label htmlFor="email">Email</Label>
@@ -77,7 +77,7 @@ async function Users({ searchParams }: { searchParams: Params }) {
       </form>
 
       <form action={addDepartment} className="flex max-w-sm flex-col gap-3">
-        <h2 className="text-lg font-semibold">Add department</h2>
+        <h2 className="text-lg font-semibold">Departments</h2>
         <Label htmlFor="name">Name</Label>
         <Input id="name" name="name" required />
         <SubmitButton pendingText="Adding...">Add department</SubmitButton>
@@ -89,7 +89,7 @@ async function Users({ searchParams }: { searchParams: Params }) {
 export default function Page({ searchParams }: { searchParams: Params }) {
   return (
     <Suspense fallback={<p className="p-4">Loading...</p>}>
-      <Users searchParams={searchParams} />
+      <Admin searchParams={searchParams} />
     </Suspense>
   );
 }
