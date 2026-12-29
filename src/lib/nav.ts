@@ -11,7 +11,7 @@ const items: NavItem[] = [
     roles: ['technician', 'project_manager', 'director_admin'],
   },
   { label: 'Profile', href: '/profile' },
-  { label: 'Admin', href: '/admin', roles: ['director_admin'] },
+  { label: 'Admin', href: '/admin/users', roles: ['director_admin'] },
 ];
 
 export const roleLabels: Record<Role, string> = {

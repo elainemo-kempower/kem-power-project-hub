@@ -15,7 +15,7 @@ const messages: Record<string, string> = {
   department: 'Could not add that department. It may already exist.',
 };
 
-async function Admin({ searchParams }: { searchParams: Params }) {
+async function Users({ searchParams }: { searchParams: Params }) {
   await io();
   const { supabase } = await requireAdmin();
   const { error } = await searchParams;
@@ -89,7 +89,7 @@ async function Admin({ searchParams }: { searchParams: Params }) {
 export default function Page({ searchParams }: { searchParams: Params }) {
   return (
     <Suspense fallback={<p className="p-4">Loading...</p>}>
-      <Admin searchParams={searchParams} />
+      <Users searchParams={searchParams} />
     </Suspense>
   );
 }
