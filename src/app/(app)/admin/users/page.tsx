@@ -1,10 +1,11 @@
 import { Suspense } from 'react';
 import { io } from 'next/cache';
+import Link from 'next/link';
 import { SubmitButton } from '@/components/submit-button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { requireAdmin } from '@/lib/require-admin';
-import { addDepartment, inviteUser } from './actions';
+import { inviteUser } from './actions';
 
 type Params = Promise<{ error?: string }>;
 
@@ -12,7 +13,6 @@ const messages: Record<string, string> = {
   input: 'Check the form and try again.',
   invite: 'The invite could not be sent. The email may already be in use.',
   save: 'The invite was sent, but the role or departments were not saved.',
-  department: 'Could not add that department. It may already exist.',
 };
 
 async function Users({ searchParams }: { searchParams: Params }) {
@@ -27,7 +27,7 @@ async function Users({ searchParams }: { searchParams: Params }) {
 
   return (
     <div className="flex flex-col gap-8 p-4">
-      <h1 className="text-2xl font-bold">Admin</h1>
+      <h1 className="text-2xl font-bold">Users</h1>
       {error && <p className="text-destructive">{messages[error]}</p>}
 
       <div className="overflow-x-auto">
@@ -52,7 +52,7 @@ async function Users({ searchParams }: { searchParams: Params }) {
       </div>
 
       <form action={inviteUser} className="flex max-w-sm flex-col gap-3">
-        <h2 className="text-lg font-semibold">Users</h2>
+        <h2 className="text-xl font-semibold">Invite user</h2>
         <Label htmlFor="full_name">Full name</Label>
         <Input id="full_name" name="full_name" required />
         <Label htmlFor="email">Email</Label>
@@ -74,13 +74,6 @@ async function Users({ searchParams }: { searchParams: Params }) {
           ))}
         </fieldset>
         <SubmitButton pendingText="Inviting...">Send invite</SubmitButton>
-      </form>
-
-      <form action={addDepartment} className="flex max-w-sm flex-col gap-3">
-        <h2 className="text-lg font-semibold">Departments</h2>
-        <Label htmlFor="name">Name</Label>
-        <Input id="name" name="name" required />
-        <SubmitButton pendingText="Adding...">Add department</SubmitButton>
       </form>
     </div>
   );

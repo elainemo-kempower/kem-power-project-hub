@@ -38,14 +38,5 @@ export async function inviteUser(formData: FormData) {
       .upsert(input.departments.map((d) => ({ user_id: id, department_id: d })));
     if (deptError) redirect('/admin/users?error=save');
   }
-  redirect('/admin');
-}
-
-export async function addDepartment(formData: FormData) {
-  const { supabase } = await requireAdmin();
-  const name = String(formData.get('name')).trim();
-  if (!name) redirect('/admin/users?error=input');
-  const { error } = await supabase.from('departments').insert({ name });
-  if (error) redirect('/admin/users?error=department');
-  redirect('/admin');
+  redirect('/admin/users');
 }

@@ -1,6 +1,11 @@
 import type { Role } from '@/lib/auth';
 
-export type NavItem = { label: string; href: string; roles?: Role[] };
+export type NavItem = {
+  label: string;
+  href: string;
+  roles?: Role[];
+  children?: { label: string; href: string }[];
+};
 
 const items: NavItem[] = [
   { label: 'Dashboard', href: '/' },
@@ -11,7 +16,15 @@ const items: NavItem[] = [
     roles: ['technician', 'project_manager', 'director_admin'],
   },
   { label: 'Profile', href: '/profile' },
-  { label: 'Admin', href: '/admin/users', roles: ['director_admin'] },
+  {
+    label: 'Admin',
+    href: '/admin',
+    roles: ['director_admin'],
+    children: [
+      { label: 'Users', href: '/admin/users' },
+      { label: 'Departments', href: '/admin/departments' },
+    ],
+  },
 ];
 
 export const roleLabels: Record<Role, string> = {
