@@ -25,17 +25,17 @@ async function Departments({ searchParams }: { searchParams: Params }) {
       <h1 className="text-2xl font-bold">Departments</h1>
       {error && <p className="text-destructive">{messages[error]}</p>}
 
-      <ul>
-        {departments?.map((d) => (
-          <li key={d.id} className="border-t py-2">{d.name}</li>
-        ))}
-      </ul>
-
       <form action={addDepartment} className="flex max-w-sm flex-col gap-3">
         <Label htmlFor="name">New department name</Label>
         <Input id="name" name="name" required />
         <SubmitButton pendingText="Adding...">Add department</SubmitButton>
       </form>
+
+      <ul>
+        {departments?.map((d) => (
+          <li key={d.id} className="border-t py-2">{d.name}</li>
+        ))}
+      </ul>
     </div>
   );
 }
