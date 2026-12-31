@@ -5,6 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { requireAdmin } from '@/lib/require-admin';
 import { inviteUser } from './actions';
+import Link from 'next/link'
 
 type Params = Promise<{ error?: string }>;
 
@@ -61,7 +62,11 @@ async function Users({ searchParams }: { searchParams: Params }) {
           <tbody>
             {users?.map((u) => (
               <tr key={u.id} className="border-t">
-                <td className="py-2 pr-4">{u.full_name}</td>
+                <td className="py-2 pr-4">
+                  <Link href={`/admin/users/${u.id}`} className="underline">
+                    {u.full_name || u.email}
+                  </Link>
+                </td>
                 <td className="pr-4">{u.email}</td>
                 <td className="pr-4">{u.role}</td>
                 <td>
