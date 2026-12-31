@@ -7,8 +7,9 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { NewPasswordField } from '@/components/new-password-field';
 import { MIN_LENGTH, passwordChecks } from '@/lib/password';
+import { io } from 'next/cache';
 
-async function setPassword(formData: FormData) {
+async function completeNewProfile(formData: FormData) {
   'use server';
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
@@ -22,6 +23,11 @@ async function setPassword(formData: FormData) {
   if (!passwordChecks(password).every((check) => check.ok)) {
     redirect('/set-password?error=weak');
   }
+
+  const { error: nameError } = await supabase.rpc('update_own_name', {
+    new_name: String(formData.get('full_name') ?? ''),
+  });
+  if (nameError) redirect('/set-password?error=save');
 
   const { error } = await supabase.auth.updateUser({ password });
   if (error) redirect('/set-password?error=save');
@@ -44,6 +50,23 @@ async function ErrorMessage({ searchParams }: { searchParams: Params }) {
   );
 }
 
+async function NameField() {
+  await io();
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect('/login');
+  const { data } = await supabase.from('profiles')
+    .select('full_name').eq('id', user.id).single();
+
+  return (
+    <div className="flex flex-col gap-1">
+      <Label htmlFor="full_name">Full name</Label>
+      <Input id="full_name" name="full_name" autoComplete="name"
+        defaultValue={data?.full_name ?? ''} required />
+    </div>
+  );
+}
+
 export default function Page({ searchParams }: { searchParams: Params }) {
   return (
     <AuthCard title="Set your password">
@@ -51,7 +74,10 @@ export default function Page({ searchParams }: { searchParams: Params }) {
         <ErrorMessage searchParams={searchParams} />
       </Suspense>
 
-      <form action={setPassword} className="flex flex-col gap-4">
+      <form action={completeNewProfile} className="flex flex-col gap-4">
+        <Suspense fallback={<p>Loading...</p>}>
+          <NameField />
+        </Suspense>
         <NewPasswordField />
 
         <div className="flex flex-col gap-1">
