@@ -50,7 +50,7 @@ async function EditUser({ params, searchParams }: Props) {
       </select>
       {roleLocked && (
         <p className="text-sm">
-          Admin roles can only be changed by the system administrator.
+          Admin roles can only be changed by the system administrator. Please contact them for more details.
         </p>
       )}
 
