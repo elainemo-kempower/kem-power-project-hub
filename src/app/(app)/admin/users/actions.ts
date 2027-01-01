@@ -57,12 +57,13 @@ export async function updateUser(formData: FormData) {
   if (!parsed.success) redirect(back);
   const { full_name, role, departments } = parsed.data;
 
-  // The server ignores a role change to your own account
+  // Ignore any role change to your own account
   const { error } = await supabase.from('profiles')
     .update(isSelf ? { full_name } : { full_name, role })
     .eq('id', id);
   if (error) redirect(back);
 
+  // Add the checked departments, then remove the unchecked ones
   if (departments.length) {
     const { error: addError } = await supabase.from('user_departments')
       .upsert(departments.map((d) => ({ user_id: id, department_id: d })),
