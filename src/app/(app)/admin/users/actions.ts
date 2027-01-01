@@ -8,7 +8,7 @@ const schema = z.object({
   email: z.string().email(),
   full_name: z.string().trim().min(1),
   role: z.enum(['technician', 'project_manager',
-    'finance_manager', 'director_admin']),
+    'finance_manager']),
   departments: z.array(z.string().uuid()),
 });
 

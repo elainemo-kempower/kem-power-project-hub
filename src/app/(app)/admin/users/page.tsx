@@ -40,7 +40,6 @@ async function Users({ searchParams }: { searchParams: Params }) {
           <option value="technician">Technician</option>
           <option value="project_manager">Project manager</option>
           <option value="finance_manager">Finance manager</option>
-          <option value="director_admin">Admin</option>
         </select>
         <fieldset>
           <legend className="text-sm font-medium">Departments</legend>

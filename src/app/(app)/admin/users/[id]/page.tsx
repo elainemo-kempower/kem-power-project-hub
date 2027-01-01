@@ -26,6 +26,7 @@ async function EditUser({ params, searchParams }: Props) {
     .select('id, name').order('name');
   const current = person.user_departments.map((l) => l.department_id);
   const isSelf = id === user.id;
+  const roleLocked = isSelf || person.role === 'director_admin';
 
   return (
     <form action={updateUser} className="flex max-w-sm flex-col gap-3 p-4">
@@ -39,13 +40,19 @@ async function EditUser({ params, searchParams }: Props) {
         defaultValue={person.full_name ?? ''} required />
 
       <Label htmlFor="role">Role</Label>
-      <select id="role" name="role" defaultValue={person.role} disabled={isSelf}
+      <select id="role" name="role" defaultValue={person.role} disabled={roleLocked}
         className="rounded-md border bg-background p-2">
-        {Object.entries(roleLabels).map(([value, label]) => (
-          <option key={value} value={value}>{label}</option>
-        ))}
+        {Object.entries(roleLabels)
+          .filter(([value]) => value !== 'director_admin' || roleLocked)
+          .map(([value, label]) => (
+            <option key={value} value={value}>{label}</option>
+          ))}
       </select>
-      {isSelf && <p className="text-sm">You cannot change your own role.</p>}
+      {roleLocked && (
+        <p className="text-sm">
+          Admin roles can only be changed by the system administrator.
+        </p>
+      )}
 
       <fieldset>
         <legend className="text-sm font-medium">Departments</legend>
