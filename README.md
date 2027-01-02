@@ -22,7 +22,7 @@ The repo and Vercel project are named `kem-power-project-hub`. The hosted Supaba
 
 ## Prerequisites
 
-- Node.js 22 and npm (the version CI uses). Vercel has been running Node 26; align Vercel, `ci.yml`, and local machines on one version.
+- Node.js 26 and npm. Vercel, CI, and `engines` in `package.json` use the same version.
 - Git
 - Docker Desktop, running (needed for the local Supabase)
 - VS Code (recommended) with the Prettier and ESLint extensions
@@ -212,9 +212,29 @@ Merging to GitHub and deploying on Vercel does **not** apply migrations. `db pus
 
 ## Branches, CI, and deployment
 
-- Work on a feature branch, push it, and open a pull request into `main`.
+1. Create a local feature branch from `dev`:
+
+   ```bash
+   git checkout dev
+   git pull
+   git checkout -b feat/short-name
+   ```
+
+2. When it works, merge it into `dev` and push:
+
+   ```bash
+   git checkout dev
+   git merge feat/short-name
+   git push
+   ```
+
+3. Wait for CI to pass on `dev`.
+4. Merge `dev` into `main` through a pull request. This deploys to Production.
+
+Other notes:
+
 - GitHub Actions runs lint, type checks, and database tests on every push and pull request. Merging to `main` requires CI to pass.
-- Vercel builds a **Preview** for each pull request and deploys `main` to **Production**. Both currently use the staging Supabase project. A separate production database is planned before real employee data is added.
+- Vercel builds a **Preview** for `dev` and for pull requests, and deploys `main` to **Production**. Both currently use the staging Supabase project. A separate production database is planned before real employee data is added.
 - Dependabot opens pull requests for dependency updates. Merge them when CI is green.
 
 To test an invite on a Preview, copy the link from the email and replace its domain with the preview domain.
@@ -265,6 +285,7 @@ docs/                 Architecture, data model, access matrix, sprint plan
 | `supabase start` fails with a Docker error | Docker Desktop is not running |
 | "address already in use" on port 54322 | Run `npx supabase stop`, or check `docker ps`. In CI, re-run the job. |
 | "Missing module" errors after pulling | Run `npm install` |
+| `npm audit` warns about `glob` through Sentry | Do not use `--force`; update when Sentry releases a fix |
 | Red "profile could not be loaded" notice | Unapplied migrations (`npx supabase migration list --local`), a missing profile row, or missing grants |
 | "permission denied for table ..." | The table has no grants for `authenticated` |
 | Invite email never arrives | Check Authentication logs, the SMTP settings, SPF/DKIM/DMARC, and any bounce message |
