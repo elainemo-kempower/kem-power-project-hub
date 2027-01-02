@@ -4,7 +4,7 @@ An internal web app for KEM Power to manage projects, technician time, equipment
 
 There is no public sign-up. An admin invites every user.
 
-**Status:** Sprint 2 in progress. Login, roles with row-level security, admin invites, and the admin users and departments pages are built. The profile page and error monitoring are still to come. Company SSO is deferred. See `/docs` for the architecture, data model, access matrix, and sprint plan.
+**Status:** Sprint 2 in progress. Login, row-level security, admin invites, the users and departments pages, user editing, and the profile page are built (some still being tested). Error monitoring and the permissions workshop remain. Company SSO is deferred. See `/docs` for the architecture, data model, access matrix, and sprint plan.
 
 ## Tech stack
 
@@ -105,11 +105,29 @@ Names only. Never commit values.
 
 Local values go in `.env.local` (ignored by Git). Hosted values are set in Vercel under Settings, Environment Variables, for Production and Preview. Redeploy after changing them.
 
+## Roles and admin rules
+
+| Action | Who can do it |
+|---|---|
+| Invite users and add departments | Admins (`director_admin`) |
+| Edit a user's name and departments | Admins |
+| Change a non-admin's role | Admins |
+| Make or remove an admin | System administrator only, in the Supabase dashboard |
+| Edit your own name | Every user, on `/profile` |
+
+The database enforces the admin role rule with the `protect_admin_role` trigger. To make someone an admin, run this in the dashboard SQL editor:
+
+```sql
+update public.profiles set role = 'director_admin' where email = 'person@example.com';
+```
+
+Admins cannot change their own role in the app. Email addresses are not editable in the app.
+
 ## Invites and passwords
 
 1. An admin invites a user at `/admin/users`.
 2. The user opens the email and clicks the link, then **Accept invite** (`/auth/confirm`).
-3. The user sets a password (`/set-password`).
+3. The user confirms their name and sets a password (`/set-password`).
 
 Invite links work once and expire. Locally, emails are not sent: read them in Mailpit, usually at http://127.0.0.1:54324.
 
@@ -127,7 +145,13 @@ Set these by hand in the staging dashboard:
 | New user sign-ups | Off (email sign-in stays on) |
 | Password rules | Minimum 8; lowercase, uppercase, digits, and symbols |
 | Invite email template | Copy of `supabase/templates/invite.html` |
-| SMTP | Rackspace mailbox; password stored only in the dashboard |
+| SMTP | Rackspace mailbox on `kemgroups.com`; password stored only in the dashboard |
+
+### Email delivery
+
+- Invite people at their current company addresses, not old `@kem-power.com` ones.
+- `kemgroups.com` needs SPF, DKIM, and DMARC records. Check them with `nslookup -type=txt kemgroups.com` and `nslookup -type=txt _dmarc.kemgroups.com`, and confirm all three pass using Gmail's "Show original".
+- One invite template serves every invite. After editing it, reload the page to confirm the subject saved.
 
 ## Database migrations
 
@@ -180,9 +204,10 @@ To test an invite on a Preview, copy the link from the email and replace its dom
 src/
   app/
     (app)/            Pages inside the app shell (dashboard, projects, ...)
-      admin/          Admin only: users/ and departments/
+      admin/          Admin only: users/ (with [id]/ edit page) and departments/
+      profile/        Own profile and name editing
     auth/confirm/     Accept an invite
-    set-password/     Set a password after accepting
+    set-password/     Confirm name and set a password
     login/            Sign-in page and server actions
     layout.tsx        Root layout (fonts, metadata)
     globals.css       Theme colors and Tailwind setup
@@ -208,6 +233,7 @@ docs/                 Architecture, data model, access matrix, sprint plan
 - On the server, check identity with `supabase.auth.getUser()`, never `getSession()`.
 - Server code that reads the user calls `await io()` and sits inside a `<Suspense>` boundary.
 - Every admin page and action calls `requireAdmin()`.
+- Users change their own name only through the `update_own_name` database function. Do not add a general "update own row" policy, which would let users change their role.
 - Hiding a link in the navigation is cosmetic. Real protection is the proxy, checks in each page and action, and row-level security.
 - Business and cost rules belong in server code or SQL, not in UI components.
 
@@ -220,6 +246,11 @@ docs/                 Architecture, data model, access matrix, sprint plan
 | "Missing module" errors after pulling | Run `npm install` |
 | Red "profile could not be loaded" notice | Unapplied migrations (`npx supabase migration list --local`), a missing profile row, or missing grants |
 | "permission denied for table ..." | The table has no grants for `authenticated` |
+| Invite email never arrives | Check Authentication logs, the SMTP settings, SPF/DKIM/DMARC, and any bounce message |
+| Wrong invite subject line | Fix the Subject on the Invite user template |
+| "Admin roles can only be changed..." error | Change admin roles in the dashboard SQL editor |
+| "Cannot find module 'lucide-react'" | Run `npm install` |
+| Type error indexing `roleLabels` | Cast the value: `me.role as Role` |
 | Invite link opens localhost from staging | Fix the Site URL, then send a new invite |
 | App ignores a changed `.env.local` value | Restart `npm run dev` |
 | Hosted app ignores a changed variable | Redeploy on Vercel |
