@@ -4,7 +4,7 @@ An internal web app for KEM Power to manage projects, technician time, equipment
 
 There is no public sign-up. An admin invites every user.
 
-**Status:** Sprint 2 in progress. Login, row-level security, admin invites, the users and departments pages, user editing, and the profile page are built (some still being tested). Error monitoring and the permissions workshop remain. Company SSO is deferred. See `/docs` for the architecture, data model, access matrix, and sprint plan.
+**Status:** Sprint 2 nearly complete. Login, row-level security, admin invites, user and department management, the profile page (some still being tested), and error monitoring are in place. The permissions workshop remains. Company SSO is deferred. See `/docs` for the architecture, data model, access matrix, and sprint plan.
 
 ## Tech stack
 
@@ -16,7 +16,7 @@ There is no public sign-up. An admin invites every user.
 | Email | Custom SMTP (Rackspace) on staging, Mailpit locally |
 | Hosting | Vercel |
 | Source and CI | GitHub, GitHub Actions, Dependabot |
-| Error monitoring | Sentry (planned, Sprint 2) |
+| Error monitoring | Sentry |
 
 The repo and Vercel project are named `kem-power-project-hub`. The hosted Supabase project is `kem-power-hub-staging`.
 
@@ -103,6 +103,8 @@ Names only. Never commit values.
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Browser and server | Publishable key |
 | `SUPABASE_SECRET_KEY` | Server only | Bypasses security rules. Never prefix with `NEXT_PUBLIC_`. Used to invite users. |
 
+| `SENTRY_AUTH_TOKEN` | Build only (Vercel) | Uploads source maps. Locally it lives in `.env.sentry-build-plugin`, which must not be committed. |
+
 Local values go in `.env.local` (ignored by Git). Hosted values are set in Vercel under Settings, Environment Variables, for Production and Preview. Redeploy after changing them.
 
 ## Roles and admin rules
@@ -152,6 +154,23 @@ Set these by hand in the staging dashboard:
 - Invite people at their current company addresses, not old `@kem-power.com` ones.
 - `kemgroups.com` needs SPF, DKIM, and DMARC records. Check them with `nslookup -type=txt kemgroups.com` and `nslookup -type=txt _dmarc.kemgroups.com`, and confirm all three pass using Gmail's "Show original".
 - One invite template serves every invite. After editing it, reload the page to confirm the subject saved.
+
+## Error monitoring
+
+Sentry reports browser and server errors. The production deployment has been verified for both.
+
+| File | Purpose |
+|---|---|
+| `instrumentation-client.ts` | Browser setup |
+| `sentry.server.config.ts` | Server setup |
+| `instrumentation.ts` | Loads the server setup |
+| `global-error.tsx` | Reports errors that crash the whole page |
+| `next.config.ts` | Source map upload and the tunnel route |
+
+- Browser reports go through the tunnel route (`tunnelRoute` in `next.config.ts`), which `src/proxy.ts` must exclude in its `matcher`.
+- `dataCollection` in both setup files turns off user info, cookies, headers, request bodies, query strings, and local variables. Keep it that way: invite links carry tokens and the app holds employee data.
+- Session Replay, tracing, and logs are not used.
+- Preview deployments may block the tunnel with Vercel's login protection. Verify on production.
 
 ## Database migrations
 
@@ -251,6 +270,8 @@ docs/                 Architecture, data model, access matrix, sprint plan
 | "Admin roles can only be changed..." error | Change admin roles in the dashboard SQL editor |
 | "Cannot find module 'lucide-react'" | Run `npm install` |
 | Type error indexing `roleLabels` | Cast the value: `me.role as Role` |
+| Sentry reports nothing from the browser | Check that the tunnel route is excluded from the proxy matcher and that no ad blocker is active |
+| Sentry shows unreadable code | Check `SENTRY_AUTH_TOKEN` in Vercel, then redeploy |
 | Invite link opens localhost from staging | Fix the Site URL, then send a new invite |
 | App ignores a changed `.env.local` value | Restart `npm run dev` |
 | Hosted app ignores a changed variable | Redeploy on Vercel |
