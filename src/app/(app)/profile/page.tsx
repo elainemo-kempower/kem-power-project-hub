@@ -47,10 +47,12 @@ async function Profile({ searchParams }: { searchParams: Params }) {
         <div><dt className="font-medium">Departments</dt><dd>{departments || 'None'}</dd></div>
       </dl>
 
-      <section>
-        <h2 className="text-xl font-semibold">Pay, hours and certifications</h2>
-        <p className="text-muted-foreground">Coming in a later release.</p>
-      </section>
+      {['Pay rate', 'Hours', 'Certifications'].map((title) => (
+        <section key={title}>
+          <h2 className="text-xl font-semibold">{title}</h2>
+          <p className="text-muted-foreground">Coming in a later release.</p>
+        </section>
+      ))}
     </div>
   );
 }
