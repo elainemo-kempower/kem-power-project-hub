@@ -22,7 +22,7 @@ The repo and Vercel project are named `kem-power-project-hub`. The hosted Supaba
 
 ## Prerequisites
 
-- Node.js 22 and npm (the version CI uses)
+- Node.js 22 and npm (the version CI uses). Vercel has been running Node 26; align Vercel, `ci.yml`, and local machines on one version.
 - Git
 - Docker Desktop, running (needed for the local Supabase)
 - VS Code (recommended) with the Prettier and ESLint extensions
@@ -171,6 +171,8 @@ Sentry reports browser and server errors. The production deployment has been ver
 - `dataCollection` in both setup files turns off user info, cookies, headers, request bodies, query strings, and local variables. Keep it that way: invite links carry tokens and the app holds employee data.
 - Session Replay, tracing, and logs are not used.
 - Preview deployments may block the tunnel with Vercel's login protection. Verify on production.
+
+To send test errors, admins can open `/admin/sentry-test` (optional page, not in the sidebar) and check Sentry under **Issues**. Add the page before relying on this.
 
 ## Database migrations
 
