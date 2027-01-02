@@ -9,6 +9,9 @@
       "lint": "eslint",
       "typecheck": "tsc --noEmit"
    },
+   "engines": {
+      "node": "26.x"
+   },
    "dependencies": {
       "@base-ui/react": "^1.10.0",
       "@hugeicons/core-free-icons": "^4.5.0",
@@ -29,7 +32,7 @@
    },
    "devDependencies": {
       "@tailwindcss/turbopack": "4.3.3",
-      "@types/node": "^20",
+      "@types/node": "^26.6.12",
       "@types/react": "^19",
       "@types/react-dom": "^19",
       "eslint": "^10",
